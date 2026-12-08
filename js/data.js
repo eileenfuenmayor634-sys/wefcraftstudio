@@ -33,7 +33,7 @@ export const SiteData = {
         cardMore: 'Ver más'
       },
       whySection: {
-        eyebrow: 'POR QUÉ ELEGIR SOFTIVA STUDIO',
+        eyebrow: 'POR QUÉ ELEGIR WEB CRAFT STUDIO',
         title: 'Resultados que se notan<br>desde el primer día'
       },
       portfolioSection: {
