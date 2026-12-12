@@ -323,7 +323,7 @@ export class PageViews {
           <div class="reveal">
             <span class="eyebrow">QUIÉNES SOMOS</span>
             <h2 style="font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px;">Un estudio moderno para marcas ambiciosas</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 14px;">Web Craft Studio nació con una convicción simple: las empresas de Argentina y Latinoamérica merecen productos digitales de primer nivel, rápidos y orientados a conversión.</p>
+            <p style="color: var(--text-secondary); margin-bottom: 14px;">Web Craft Studio nació con una convicción simple: las empresas de Latinoamérica merecen productos digitales de primer nivel, rápidos y orientados a conversión.</p>
             <p style="color: var(--text-secondary);">Combinamos diseño minimalista con arquitectura de software sólida para construir activos digitales que impulsan ventas reales.</p>
           </div>
 
