@@ -449,21 +449,39 @@ export class PageViews {
     `;
   }
 
-  static renderProjectCard(project, showSummary = false) {
+static renderProjectCard(project, showSummary = false) {
+    const screenContent = project.image
+      ? `<img src="${project.image}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover; display: block;">`
+      : `
+        <span class="project-mockup__badge">${project.subtitle.split('·')[0].trim()}</span>
+        <div class="project-mockup__headline">${project.headline}</div>
+      `;
+
+    const mockupHTML = `
+      <div class="project-mockup">
+        <div class="project-mockup__chrome">
+          <span class="chrome-dot"></span>
+          <span class="chrome-dot"></span>
+          <span class="chrome-dot"></span>
+        </div>
+        <div class="project-mockup__screen ${project.theme}" style="${project.image ? 'padding: 0; overflow: hidden;' : ''}">
+          ${screenContent}
+        </div>
+      </div>
+    `;
+
     return `
       <article class="project-card reveal">
-        <div class="project-mockup">
-          <div class="project-mockup__chrome">
-            <span class="chrome-dot"></span>
-            <span class="chrome-dot"></span>
-            <span class="chrome-dot"></span>
-          </div>
-          <div class="project-mockup__screen ${project.theme}">
-            <span class="project-mockup__badge">${project.subtitle.split('·')[0].trim()}</span>
-            <div class="project-mockup__headline">${project.headline}</div>
-          </div>
-        </div>
-        <h3 class="project-card__title">${project.title}</h3>
+        ${project.url 
+          ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">${mockupHTML}</a>`
+          : mockupHTML
+        }
+        <h3 class="project-card__title">
+          ${project.url 
+            ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">${project.title} ↗</a>`
+            : project.title
+          }
+        </h3>
         <div class="project-card__meta">${project.subtitle}</div>
         ${showSummary ? `
           <p class="project-card__summary">${project.summary}</p>
