@@ -170,7 +170,7 @@ export const SiteData = {
       summary: 'Sitio web para empresa de logística y transporte con rastreo de paquetes en vivo, reserva de recolecciones, planes de precios y soporte interactivo.',
       categories: ['Landing Pages'],
       tags: ['Logística', 'Tracking en Vivo', 'Landing Page'],
-      image: assets('./assets/logistics.jpeg'),
+      image: './assets/logistics.jpeg',
       theme: 'project-mockup--navy',
       url: 'https://weblogistics.vercel.app/'
     },
