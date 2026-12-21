@@ -162,15 +162,16 @@ export const SiteData = {
   ],
 
   projects: [
-    {
-      id: 'delta-iuris',
-      title: 'Delta Iuris',
-      subtitle: 'Sitio Institucional · Estudio Jurídico',
-      headline: 'Asesoría jurídica integral y resolución de conflictos en Salta',
-      summary: 'Sitio institucional para estudio jurídico y centro de mediación en Salta. Áreas de práctica, equipo profesional y libro de fe olográfica.',
-      categories: ['Sitios Institucionales', 'Landing Pages'],
-      tags: ['Sitio Institucional', 'SEO Local', 'Estudio Jurídico'],
-      theme: 'project-mockup--navy'
+   {
+      id: 'swiftlog',
+      title: 'SwiftLog',
+      subtitle: 'Landing Page · Logística y Envíos',
+      headline: 'Soluciones de logística y entregas de última generación',
+      summary: 'Sitio web para empresa de logística y transporte con rastreo de paquetes en vivo, reserva de recolecciones, planes de precios y soporte interactivo.',
+      categories: ['Landing Pages'],
+      tags: ['Logística', 'Tracking en Vivo', 'Landing Page'],
+      theme: 'project-mockup--navy',
+      url: 'https://weblogistics.vercel.app/'
     },
     {
       id: 'distrinova',
