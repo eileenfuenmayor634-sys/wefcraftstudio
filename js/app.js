@@ -5,10 +5,11 @@ import { SiteData } from './data.js';
 import { ParticleSphereEngine, ShowcaseSceneEngine } from './visuals.js';
 import { PageViews } from './views.js';
 
-class SoftivaApp {
+class WebCraftApp {
   constructor() {
+    const savedLang = localStorage.getItem('wcs_lang');
     this.state = {
-      lang: 'es',
+      lang: savedLang === 'en' || savedLang === 'es' ? savedLang : 'es',
       route: this.parseRoute(),
       portfolioFilter: 'Todos'
     };
@@ -20,13 +21,16 @@ class SoftivaApp {
   }
 
   init() {
+    const label = document.getElementById('currentLangLabel');
+    if (label) label.textContent = this.state.lang.toUpperCase();
+    document.documentElement.lang = this.state.lang;
+
     this.bindGlobalEvents();
     this.render();
   }
 
   parseRoute() {
-    const hash = window.location.hash.replace('#', '') || '/';
-    return hash;
+    return window.location.hash.replace('#', '') || '/';
   }
 
   navigate(route) {
@@ -51,22 +55,35 @@ class SoftivaApp {
     const langMenu = document.getElementById('langMenu');
     langBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      langMenu.classList.toggle('open');
+      langMenu?.classList.toggle('open');
     });
 
-    document.querySelectorAll('[data-set-lang]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        this.state.lang = btn.dataset.setLang;
-        document.getElementById('currentLangLabel').textContent = this.state.lang.toUpperCase();
-        langMenu.classList.remove('open');
-        this.updateChromeTranslations();
-        this.render();
-      });
+    // Delegación para cambiar idioma (ES / EN)
+    document.addEventListener('click', (e) => {
+      const langOption = e.target.closest('[data-set-lang]');
+      if (langOption) {
+        const nextLang = langOption.dataset.setLang;
+        if (nextLang === 'es' || nextLang === 'en') {
+          this.state.lang = nextLang;
+          localStorage.setItem('wcs_lang', nextLang);
+          document.documentElement.lang = nextLang;
+
+          const label = document.getElementById('currentLangLabel');
+          if (label) label.textContent = nextLang.toUpperCase();
+
+          langMenu?.classList.remove('open');
+          this.updateChromeTranslations();
+          this.render();
+        }
+        return;
+      }
+
+      if (!e.target.closest('.lang-switcher')) {
+        langMenu?.classList.remove('open');
+      }
     });
 
-    document.addEventListener('click', () => langMenu?.classList.remove('open'));
-
-    // Quote Modal Controls
+    // Quote Modal Controls (seguros si el modal está comentado en index.html)
     document.getElementById('closeQuoteModal')?.addEventListener('click', () => this.closeQuoteModal());
     document.getElementById('quoteModalBackdrop')?.addEventListener('click', (e) => {
       if (e.target.id === 'quoteModalBackdrop') this.closeQuoteModal();
@@ -79,7 +96,7 @@ class SoftivaApp {
       const service = formData.get('service');
       const details = formData.get('details');
       const text = encodeURIComponent(`Hola Web Craft Studio! Soy ${name}, quiero cotizar un proyecto de: ${service}. ${details}`);
-      window.open(`https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${text}`, '_blank');
+      window.open(`https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${text}`, '_blank', 'noopener,noreferrer');
       this.closeQuoteModal();
     });
   }
@@ -108,12 +125,31 @@ class SoftivaApp {
   }
 
   updateChromeTranslations() {
-    const t = SiteData.translations[this.state.lang];
+    const t = SiteData.translations?.[this.state.lang];
+    if (!t) return;
+
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const keys = el.dataset.i18n.split('.');
       let val = t;
       keys.forEach(k => { val = val?.[k]; });
-      if (val) el.textContent = val;
+      if (typeof val !== 'string') return;
+
+      // Si el elemento tiene un <i data-lucide="..."> adentro, actualiza solo el nodo de texto
+      const icon = el.querySelector('[data-lucide], svg');
+      if (icon) {
+        const textNode = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== '');
+        if (textNode) {
+          textNode.textContent = ` ${val} `;
+        } else {
+          el.insertBefore(document.createTextNode(`${val} `), icon);
+        }
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach(opt => {
+      opt.classList.toggle('selected', opt.dataset.setLang === this.state.lang);
     });
   }
 
@@ -174,7 +210,7 @@ class SoftivaApp {
       });
     }
 
-  // Playing Cards Deck Sequential Bidirectional Scroll Flip
+    // Playing Cards Deck Sequential Bidirectional Scroll Flip
     const deck = document.getElementById('playingCardsDeck');
     if (deck) {
       const cards = Array.from(deck.querySelectorAll('.playing-card'));
@@ -210,7 +246,6 @@ class SoftivaApp {
         }, stepDelay);
       };
 
-      // Evita duplicar listeners si el usuario navega entre vistas de la SPA
       if (this._deckScrollHandler) {
         window.removeEventListener('scroll', this._deckScrollHandler);
       }
@@ -249,8 +284,6 @@ class SoftivaApp {
       cards.forEach(card => cardObserver.observe(card));
     }
 
-
-
     // Scroll Reveal for sections
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -265,14 +298,12 @@ class SoftivaApp {
   }
 
   bindDynamicViewEvents() {
-    // Open Quote Modal triggers
     document.querySelectorAll('[data-open-quote]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.openQuoteModal(btn.dataset.openQuote || '');
       });
     });
 
-    // Portfolio Filter Pills
     document.querySelectorAll('[data-portfolio-filter]').forEach(pill => {
       pill.addEventListener('click', () => {
         this.state.portfolioFilter = pill.dataset.portfolioFilter;
@@ -280,14 +311,12 @@ class SoftivaApp {
       });
     });
 
-    // FAQ Accordion
     document.querySelectorAll('.faq-question').forEach(q => {
       q.addEventListener('click', () => {
         q.parentElement.classList.toggle('open');
       });
     });
 
-    // Contact Page Form -> WhatsApp redirect with prefilled message
     document.getElementById('contactPageForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -295,11 +324,11 @@ class SoftivaApp {
         `Hola Web Craft Studio! Soy ${fd.get('name')} (${fd.get('email')}). ` +
         `Servicio: ${fd.get('service')}. Consulta: ${fd.get('message')}`
       );
-      window.open(`https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${msg}`, '_blank');
+      window.open(`https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${msg}`, '_blank', 'noopener,noreferrer');
     });
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  new SoftivaApp();
+  new WebCraftApp();
 });
