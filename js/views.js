@@ -126,7 +126,7 @@ export class PageViews {
         <canvas class="particle-canvas" id="heroSphereCanvas"></canvas>
         <div class="container hero__content">
           <span class="eyebrow">SERVICIOS</span>
-          <h1 class="hero__title">Todo lo que tu marca necesita para escalar</h1>
+          <h1 class="hero__title">Todo lo que tu negocio necesita para escalar</h1>
           <p class="hero__subtitle">Páginas web diseñadas para que los clientes conecten y contraten a tu negocio de forma directa.</p>
         </div>
       </section>
@@ -161,7 +161,7 @@ export class PageViews {
                 <li><i data-lucide="check" width="16" height="16"></i> Enfoque en conversión directa</li>
                 <li><i data-lucide="check" width="16" height="16"></i> Botón directo a WhatsApp</li>
                 <li><i data-lucide="check" width="16" height="16"></i> Diseño responsive</li>
-                <li><i data-lucide="check" width="16" height="16"></i> Hosting y dominio por 1 año</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Hosting y dominio </li>
               </ul>
             </article>
 
