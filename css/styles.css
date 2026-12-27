@@ -739,7 +739,7 @@ button {
   position: relative;
   z-index: 2;
   padding: 56px 0 90px;
-  background: var(--bg-soft-blue);
+  background: transparent;
 }
 
 .why-grid {
