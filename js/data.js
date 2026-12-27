@@ -3,7 +3,7 @@
    ========================================================================== */
 export const SiteData = {
   whatsappNumber: '584246370388',
-  email: 'webcraftstudiomcboz.com',
+  email: 'webcraftstudiomcboz@gmail.com',
   phoneDisplay: '+58 4246370388',
 
   translations: {
@@ -18,8 +18,8 @@ export const SiteData = {
         verTodosServicios: 'Ver todos los servicios'
       },
       hero: {
-        title: 'Transformamos ideas en<br>experiencias digitales',
-        subtitle: 'En Web Craft Studio creamos páginas web, sistemas a medida y apps: rápidos, modernos y pensados para convertir.',
+        title: 'Creamos páginas web que <span class="highlight-script">conectan y venden</span>',
+        subtitle: 'En Web Craft Studio diseñamos sitios web y landing pages modernos para que los clientes encuentren y contraten directamente a tu negocio.',
         ctaPrimary: 'Hablemos de tu Proyecto',
         ctaSecondary: 'Ver Portafolio'
       },
@@ -28,13 +28,13 @@ export const SiteData = {
       },
       servicesSection: {
         eyebrow: 'SERVICIOS',
-        title: 'Todo lo que tu marca<br>necesita para escalar',
+        title: 'Todo lo que tu negocio <span class="highlight-script">necesita</span>',
         ctaAll: 'Ver todos los servicios',
         cardMore: 'Ver más'
       },
       whySection: {
         eyebrow: 'POR QUÉ ELEGIR WEB CRAFT STUDIO',
-        title: 'Resultados que se notan<br>desde el primer día'
+        title: 'Resultados que se notan <span class="highlight-script">desde el primer día</span>'
       },
       portfolioSection: {
         eyebrow: 'PORTAFOLIO',
@@ -42,12 +42,12 @@ export const SiteData = {
         ctaAll: 'Ver portafolio completo'
       },
       ctaBanner: {
-        title: '¿Listo para llevar tu marca al siguiente nivel?',
-        desc: 'Contanos tu idea y te ayudamos a convertirla en una experiencia digital de alto nivel.',
+        title: '¿Listo para que más clientes contraten tu negocio?',
+        desc: 'Contanos tu idea y creamos una página web clara, rápida y lista para convertir visitas en clientes.',
         btn: 'Hablemos de tu Proyecto'
       },
       footer: {
-        tagline: 'Diseño de páginas web y landing pages, sistemas a medida y apps.',
+        tagline: 'Diseño de páginas web y landing pages para que los clientes contraten a tu negocio.',
         colServices: 'SERVICIOS',
         colNav: 'NAVEGACIÓN',
         colContact: 'CONTACTO',
@@ -65,8 +65,8 @@ export const SiteData = {
         verTodosServicios: 'View all services'
       },
       hero: {
-        title: 'We transform ideas into<br>digital experiences',
-        subtitle: 'At Web Craft Studio we build websites, custom systems and apps: fast, modern and designed to convert.',
+        title: 'We build websites that <span class="highlight-script">inspire and convert</span>',
+        subtitle: 'At Web Craft Studio we craft fast, modern websites and landing pages designed so clients can easily hire your business.',
         ctaPrimary: "Let's Talk About Your Project",
         ctaSecondary: 'View Portfolio'
       },
@@ -75,13 +75,13 @@ export const SiteData = {
       },
       servicesSection: {
         eyebrow: 'SERVICES',
-        title: 'Everything your brand<br>needs to scale',
+        title: 'Everything your business <span class="highlight-script">needs</span>',
         ctaAll: 'View all services',
         cardMore: 'Learn more'
       },
       whySection: {
-        eyebrow: 'WHY CHOOSE SOFTIVA STUDIO',
-        title: 'Results you notice<br>from day one'
+        eyebrow: 'WHY CHOOSE WEB CRAFT STUDIO',
+        title: 'Results you notice <span class="highlight-script">from day one</span>'
       },
       portfolioSection: {
         eyebrow: 'PORTFOLIO',
@@ -89,12 +89,12 @@ export const SiteData = {
         ctaAll: 'View full portfolio'
       },
       ctaBanner: {
-        title: 'Ready to take your brand to the next level?',
-        desc: 'Tell us your idea and we will help you turn it into a high-level digital experience.',
+        title: 'Ready to connect your business with new clients?',
+        desc: 'Tell us your idea and we will turn it into a fast, conversion-focused website.',
         btn: "Let's Talk About Your Project"
       },
       footer: {
-        tagline: 'Web design and landing pages, custom systems and apps.',
+        tagline: 'Web design and landing pages built to connect businesses with clients.',
         colServices: 'SERVICES',
         colNav: 'NAVIGATION',
         colContact: 'CONTACT',
@@ -107,39 +107,37 @@ export const SiteData = {
     {
       id: 'webs',
       icon: 'globe',
-      title: 'Webs & Landing Pages',
-      desc: 'Páginas web institucionales y landing pages rápidas, optimizadas para Google y pensadas para generar consultas.',
+      title: 'Páginas Web Corporativas',
+      desc: 'Sitios web profesionales que presentan tu negocio con claridad y facilitan que los clientes te contraten.',
       targetCategory: 'desarrollo-web'
     },
     {
-      id: 'sistemas',
-      icon: 'code-2',
-      title: 'Sistemas a Medida y Apps',
-      desc: 'Sistemas de gestión, aplicaciones web y apps hechas a medida para cómo trabaja tu negocio.',
+      id: 'landing',
+      icon: 'layout-template',
+      title: 'Landing Pages',
+      desc: 'Páginas de aterrizaje rápidas y enfocadas en conversión para captar consultas directas por WhatsApp o formulario.',
       targetCategory: 'desarrollo-web'
     },
     {
       id: 'ecommerce',
       icon: 'shopping-bag',
-      title: 'Tiendas Ecommerce',
-      desc: 'Tiendas online con cobro por Mercado Pago y pedidos por WhatsApp, listas para vender.',
+      title: 'Catálogos & Ecommerce',
+      desc: 'Catálogos digitales y tiendas online listos para mostrar tus productos y cerrar pedidos sin fricción.',
       targetCategory: 'desarrollo-web'
     },
-    
-    
-   /* {
-      id: 'turnos',
-      icon: 'calendar-check',
-      title: 'Sistemas de Turnos',
-      desc: 'Agenda online 24/7 con cobro de señas, recordatorios automáticos y panel de gestión.',
-      targetCategory: 'desarrollo-web'
-    }*/
     {
-      id: 'marketing',
-      icon: 'megaphone',
-      title: 'Marketing Digital',
-      desc: 'Branding, campañas en Meta Ads y Google Ads y contenido para redes que convierten.',
-      targetCategory: 'publicidad'
+      id: 'portafolios',
+      icon: 'briefcase',
+      title: 'Portafolios Profesionales',
+      desc: 'Webs personales y de servicios diseñadas para destacar tu experiencia y generar confianza inmediata.',
+      targetCategory: 'desarrollo-web'
+    },
+    {
+      id: 'rediseño',
+      icon: 'sparkles',
+      title: 'Rediseño & Optimización Web',
+      desc: 'Modernizamos tu página actual para que cargue rápido, se vea bien en móviles y convierta más visitas.',
+      targetCategory: 'desarrollo-web'
     }
   ],
 
@@ -162,7 +160,7 @@ export const SiteData = {
   ],
 
   projects: [
-   {
+    {
       id: 'swiftlog',
       title: 'SwiftLog',
       subtitle: 'Landing Page · Logística y Envíos',
@@ -197,11 +195,11 @@ export const SiteData = {
     {
       id: 'turnos-medicos',
       title: 'AgendaMed Pro',
-      subtitle: 'Sistema de Turnos Online · Salud',
-      headline: 'Gestión de turnos médicos 24/7 con recordatorios automáticos',
-      summary: 'Plataforma web con reserva online, integración de cobro de señas por Mercado Pago y panel administrativo multi-profesional.',
-      categories: [/*'Sistemas de Turnos'*/, 'Sistemas & Apps'],
-      tags: [, 'Mercado Pago', 'Panel Admin'],
+      subtitle: 'Plataforma Web · Salud',
+      headline: 'Gestión de citas médicas 24/7 con recordatorios automáticos',
+      summary: 'Plataforma web con reserva online, integración de pagos y panel administrativo multi-profesional.',
+      categories: ['Sistemas & Apps'],
+      tags: ['Salud', 'Reservas Online', 'Panel Admin'],
       theme: 'project-mockup--emerald'
     }
   ],
@@ -209,7 +207,7 @@ export const SiteData = {
   faqs: [
     {
       q: '¿Cuánto tiempo demora el desarrollo de una página web?',
-      a: 'Una landing page o sitio institucional demora entre 7 y 15 días hábiles según la complejidad y entrega de contenido. Sistemas a medida o tiendas ecommerce toman entre 3 y 5 semanas.'
+      a: 'Una landing page o sitio institucional demora entre 7 y 15 días hábiles según la complejidad y entrega de contenido. Tiendas online o catálogos más amplios toman entre 3 y 5 semanas.'
     },
     {
       q: '¿Cómo es la forma de pago?',
@@ -217,7 +215,7 @@ export const SiteData = {
     },
     {
       q: '¿Qué necesito para empezar?',
-      a: 'Solo tu idea, el logo o identidad visual si ya contás con ella, y una breve reunión inicial donde definimos objetivos, estructura y funcionalidades clave.'
+      a: 'Solo tu idea, el logo o identidad visual si ya contás con ella, y una breve reunión inicial donde definimos objetivos, estructura y secciones clave.'
     },
     {
       q: '¿Ofrecen soporte y mantenimiento después de lanzar el sitio?',

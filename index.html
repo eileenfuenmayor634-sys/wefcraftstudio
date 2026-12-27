@@ -6,11 +6,37 @@
   <title>Web Craft Studio | Diseño de Páginas Web</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+  <!-- TOP UTILITY BAR (ESTILO REFERENCIA) -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__group">
+        <span class="topbar__item">
+          <i data-lucide="sparkles" width="13" height="13"></i>
+          <span>Páginas web que conectan clientes con negocios</span>
+        </span>
+        <a href="mailto:webcraftstudiomcboz@gmail.com" class="topbar__item">
+          <i data-lucide="mail" width="13" height="13"></i>
+          <span>webcraftstudiomcboz@gmail.com</span>
+        </a>
+        <a href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20iniciar%20un%20proyecto" target="_blank" class="topbar__item">
+          <i data-lucide="phone" width="13" height="13"></i>
+          <span>+58 4246370388</span>
+        </a>
+      </div>
+      <div class="topbar__group">
+        <span class="topbar__item">
+          
+          <span></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container navbar__inner">
@@ -32,15 +58,15 @@
               <span class="dropdown-item__icon"><i data-lucide="globe" width="16" height="16"></i></span>
               <span>Webs & Landing Pages</span>
             </a>
-           <!-- <a href="#/servicios" class="dropdown-item">
+            <!-- <a href="#/servicios" class="dropdown-item">
               <span class="dropdown-item__icon"><i data-lucide="shopping-bag" width="16" height="16"></i></span>
               <span>Tiendas Ecommerce</span>
             </a>-->
-           <!-- <a href="#/servicios" class="dropdown-item">
+            <!-- <a href="#/servicios" class="dropdown-item">
               <span class="dropdown-item__icon"><i data-lucide="calendar-check" width="16" height="16"></i></span>
               <span>Sistemas de Turnos</span>
             </a>-->
-           <!-- <a href="#/servicios" class="dropdown-item">
+            <!-- <a href="#/servicios" class="dropdown-item">
               <span class="dropdown-item__icon"><i data-lucide="megaphone" width="16" height="16"></i></span>
               <span>Marketing Digital</span>
             </a>-->
@@ -53,7 +79,7 @@
 
         <a href="#/portafolio" class="nav-link" data-route="/portafolio" data-i18n="nav.portafolio">Portafolio</a>
         <a href="#/nosotros" class="nav-link" data-route="/nosotros" data-i18n="nav.nosotros">Nosotros</a>
-        <a href="#/contacto" class="nav-link" data-route="/contacto" data-i18n="nav.contacto">Contacto</a>
+      <!--  <a href="#/contacto" class="nav-link" data-route="/contacto" data-i18n="nav.contacto">Contacto</a>-->
       </nav>
 
       <div class="nav-actions">
@@ -69,7 +95,9 @@
           </div>
         </div>
 
-        <button class="btn btn--primary btn--sm" data-open-quote data-i18n="nav.cotizar">Cotizar Proyecto</button>
+        <button class="btn btn--accent btn--sm" data-open-quote data-i18n="nav.cotizar">
+          Cotizar Proyecto <i data-lucide="plus" width="14" height="14"></i>
+        </button>
 
         <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Menú">
           <i data-lucide="menu" width="24" height="24"></i>
@@ -86,11 +114,11 @@
     <div class="container footer__grid">
       <div>
         <a href="#/" class="brand-logo" style="color: #ffffff;">
-          <span class="brand-logo__mark" style="background: #ffffff; color: #09090b;">W</span>
+          <span class="brand-logo__mark" style="background: var(--accent-yellow); color: var(--bg-footer);">W</span>
           <span>Web Craft Studio</span>
         </a>
         <p class="footer__brand-desc" data-i18n="footer.tagline">
-          Diseño de páginas web y landing pages, sistemas a medida y apps.
+          Diseño de páginas web y landing pages para que los clientes contraten a tu negocio.
         </p>
         <div class="footer__socials">
           <a href="https://instagram.com" target="_blank" class="social-circle" aria-label="Instagram">
@@ -110,7 +138,7 @@
         <ul class="footer__list">
           <li><a href="#/servicios" class="footer__link">Webs & Landing Pages</a></li>
           <li><a href="#/servicios" class="footer__link">Tiendas Ecommerce</a></li>
-       <!--   <li><a href="#/servicios" class="footer__link">Sistemas de Turnos</a></li>
+          <!-- <li><a href="#/servicios" class="footer__link">Sistemas de Turnos</a></li>
           <li><a href="#/servicios" class="footer__link">Marketing Digital</a></li>-->
         </ul>
       </div>
@@ -137,8 +165,8 @@
 
     <div class="footer-marquee">
       <div class="footer-marquee__track">
-        <span class="footer-marquee__item">WEB CRAFT STUDIO • SOLUCIONES DIGITALES • DESARROLLO WEB •&nbsp;</span>
-        <span class="footer-marquee__item">WEB CRAFT  STUDIO • SOLUCIONES DIGITALES • DESARROLLO WEB •&nbsp;</span>
+        <span class="footer-marquee__item">WEB CRAFT STUDIO • PÁGINAS WEB QUE CONVIERTEN • DISEÑO A MEDIDA •&nbsp;</span>
+        <span class="footer-marquee__item">WEB CRAFT STUDIO • PÁGINAS WEB QUE CONVIERTEN • DISEÑO A MEDIDA •&nbsp;</span>
       </div>
     </div>
 
@@ -174,9 +202,9 @@
           <select class="form-control" name="service" id="modalServiceSelect" required>
             <option value="Landing Pages & Webs">Landing Pages & Webs</option>
             <option value="Tiendas Ecommerce">Tiendas Ecommerce</option>
-          <!--  <option value="Sistema de Turnos Online">Sistema de Turnos Online</option>-->
+            <!-- <option value="Sistema de Turnos Online">Sistema de Turnos Online</option>-->
             <option value="Sistemas a Medida y Apps">Sistemas a Medida y Apps</option>
-          <!--  <option value="Plan Imágenes Redes">Plan Imágenes Redes</option>
+            <!-- <option value="Plan Imágenes Redes">Plan Imágenes Redes</option>
             <option value="Plan Reels + Contenido">Plan Reels + Contenido</option>-->
           </select>
         </div>
