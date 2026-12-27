@@ -215,11 +215,11 @@ export const SiteData = {
     },
     {
       q: '¿Qué necesito para empezar?',
-      a: 'Solo tu idea, el logo o identidad visual si ya contás con ella, y una breve reunión inicial donde definimos objetivos, estructura y secciones clave.'
+      a: 'debemos armar respuesta'
     },
     {
       q: '¿Ofrecen soporte y mantenimiento después de lanzar el sitio?',
-      a: 'Sí, todos nuestros desarrollos incluyen 30 días de soporte técnico sin cargo y planes opcionales de mantenimiento evolutivo, hosting y optimización SEO.'
+      a: 'debemos armar respuesta '
     }
   ]
 };

@@ -993,7 +993,7 @@ button {
   position: relative;
   background: var(--bg-dark);
   color: #ffffff;
-  padding: 42px 0 20px;
+  padding: 24px 0 12px;
   overflow: hidden;
 }
 
@@ -1002,25 +1002,26 @@ button {
   z-index: 2;
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-  gap: 24px;
-  padding-bottom: 24px;
+  gap: 18px;
+  padding-bottom: 14px;
 }
 
 .footer__brand-desc {
   color: #cbd5e1;
-  font-size: 0.9rem;
-  margin: 14px 0 22px;
-  max-width: 290px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 8px 0 12px;
+  max-width: 280px;
 }
 
 .footer__socials {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .social-circle {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.22);
   display: inline-flex;
@@ -1037,23 +1038,23 @@ button {
 }
 
 .footer__heading {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-yellow);
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .footer__list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .footer__link {
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   color: #e2e8f0;
   transition: color 0.2s ease;
 }
@@ -1066,7 +1067,7 @@ button {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 6px 0;
+  padding: 2px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   user-select: none;
@@ -1079,12 +1080,12 @@ button {
 }
 
 .footer-marquee__item {
-  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.07);
   white-space: nowrap;
-  padding-right: 32px;
+  padding-right: 28px;
 }
 
 @keyframes marqueeScroll {
@@ -1096,8 +1097,8 @@ button {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding-top: 16px;
-  font-size: 0.82rem;
+  padding-top: 10px;
+  font-size: 0.78rem;
   color: #94a3b8;
 }
 
@@ -1123,14 +1124,111 @@ button {
   margin-top: 6px;
 }
 
+/* Tarjetas verticales de servicios (estilo columna como referencia, tema claro) */
+.services-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.service-plan-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color 0.2s ease;
+}
+
+.service-plan-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.service-plan-card--featured {
+  border: 2px solid var(--accent-yellow);
+}
+
+.service-plan-card__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.service-plan-card__header-row .badge-pill {
+  margin-bottom: 0;
+}
+
+.service-plan-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-soft-blue);
+  color: var(--accent-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-plan-card__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.service-plan-card__subtitle {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.service-plan-card__cta {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.service-plan-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+
+.service-plan-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.service-plan-card__list li svg {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 .featured-service-box {
   background: #ffffff;
   border: 2px solid var(--accent-yellow);
   border-radius: var(--radius-lg);
-  padding: 36px;
+  padding: 28px 32px;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 32px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
   align-items: center;
   margin-bottom: 22px;
   box-shadow: var(--shadow-sm);
@@ -1146,7 +1244,7 @@ button {
   border-radius: var(--radius-pill);
   background: var(--accent-yellow);
   color: var(--text-primary);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .checklist {
@@ -1170,26 +1268,67 @@ button {
   margin-top: 3px;
 }
 
+/* Grilla flexible para tarjetas en fila (evita apilamiento en escritorio) */
 .two-col-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 22px;
+  align-items: stretch;
 }
 
 .detail-card {
   background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 100%;
   box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color 0.2s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.detail-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-soft-blue);
+  color: var(--accent-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.detail-card__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.detail-card__desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.detail-card__cta {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 18px;
 }
 
 .detail-card__list {
   list-style: none;
-  margin: 20px 0 28px;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1364,25 +1503,67 @@ button {
 .modal-box {
   background: #ffffff;
   border-radius: var(--radius-lg);
-  max-width: 520px;
+  max-width: 400px;
   width: 100%;
-  padding: 32px;
+  padding: 22px 24px;
   position: relative;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
 }
 
 .modal-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 34px;
-  height: 34px;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--bg-soft-blue);
   color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Compactar controles solo dentro del modal */
+.modal-box .eyebrow {
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+}
+
+.modal-box h3 {
+  font-size: 1.25rem !important;
+  margin-bottom: 4px !important;
+}
+
+.modal-box > p {
+  font-size: 0.84rem !important;
+  line-height: 1.4;
+  margin-bottom: 14px !important;
+}
+
+.modal-box .form-group {
+  margin-bottom: 12px;
+}
+
+.modal-box .form-label {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.modal-box .form-control {
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+}
+
+.modal-box textarea.form-control {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.modal-box .btn {
+  padding: 11px 18px;
+  font-size: 0.88rem;
 }
 
 .reveal {
@@ -1402,6 +1583,9 @@ button {
 @media (max-width: 1024px) {
   .deck-wrapper {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .services-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .portfolio-grid,
   .why-grid {
@@ -1441,10 +1625,12 @@ button {
     box-shadow: var(--shadow-md);
   }
   .deck-wrapper,
+  .services-cards-grid,
   .portfolio-grid,
   .why-grid,
   .featured-service-box,
   .two-col-cards,
+  .checklist,
   .contact-grid,
   .form-row,
   .process-grid {

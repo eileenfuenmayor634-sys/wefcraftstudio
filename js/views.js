@@ -51,7 +51,11 @@ export class PageViews {
           <h1 class="hero__title">${t.hero.title}</h1>
           <p class="hero__subtitle">${t.hero.subtitle}</p>
           <div class="hero__cta-group">
-            <button class="btn btn--primary" data-open-quote>${t.hero.ctaPrimary} <i data-lucide="arrow-right" width="16" height="16"></i></button>
+            <a class="btn btn--primary"
+               href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20hablemos%20de%20mi%20proyecto"
+               target="_blank" rel="noopener noreferrer">
+              ${t.hero.ctaPrimary} <i data-lucide="arrow-right" width="16" height="16"></i>
+            </a>
             <a href="#/portafolio" class="btn btn--outline">${t.hero.ctaSecondary}</a>
           </div>
         </div>
@@ -123,7 +127,7 @@ export class PageViews {
         <div class="container hero__content">
           <span class="eyebrow">SERVICIOS</span>
           <h1 class="hero__title">Todo lo que tu marca necesita para escalar</h1>
-          <p class="hero__subtitle">Desde páginas web de alto impacto hasta soluciones a medida para que los clientes contraten a tu negocio.</p>
+          <p class="hero__subtitle">Páginas web diseñadas para que los clientes conecten y contraten a tu negocio de forma directa.</p>
         </div>
       </section>
 
@@ -131,57 +135,104 @@ export class PageViews {
         <!-- CATEGORÍA 1 -->
         <div class="service-category-block reveal">
           <div class="service-category-header">
-            <h2>Desarrollo Web, Sistemas & Apps</h2>
-            <p>Landing pages, sitios institucionales, tiendas online, sistemas a medida y apps.</p>
+            <h2>Páginas Web y Soluciones a Medida</h2>
+            <p>Landing pages, sitios institucionales, catálogos/ecommerce y desarrollos a medida.</p>
           </div>
 
-          <div class="featured-service-box">
-            <div>
-              <span class="badge-pill">MÁS ELEGIDO</span>
-              <h3 style="font-size: 1.55rem; font-weight: 800; margin-bottom: 12px;">Landing Pages, Webs Institucionales y Ecommerce</h3>
-              <p style="color: var(--text-secondary); margin-bottom: 24px;">Tu sitio a medida, rápido y listo para convertir visitas en clientes, con hosting incluido.</p>
-              <button class="btn btn--primary" data-open-quote="Landing Pages & Webs">
-                <i data-lucide="message-circle" width="16" height="16"></i> Consultar
-              </button>
-            </div>
-            <ul class="checklist">
-              <li><i data-lucide="check" width="17" height="17"></i> Landing pages para campañas</li>
-              <li><i data-lucide="check" width="17" height="17"></i> Sitios web institucionales</li>
-              <li><i data-lucide="check" width="17" height="17"></i> Tiendas online</li>
-              <li><i data-lucide="check" width="17" height="17"></i> Hosting y dominio por 1 año</li>
-            </ul>
-          </div>
-
-          <div class="two-col-cards">
-            <!--
-            <div class="detail-card">
-              <div>
-                <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;">Sistema de Turnos Online</h3>
-                <p style="color: var(--text-secondary); font-size: 0.92rem;">Tus clientes reservan solos, 24/7, y pagan la seña por Mercado Pago.</p>
-                <ul class="detail-card__list">
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Agenda online 24/7</li>
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Cobro de señas con Mercado Pago</li>
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Recordatorios automáticos</li>
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Panel para gestionar tus turnos</li>
-                </ul>
+          <div class="services-cards-grid">
+            <article class="service-plan-card service-plan-card--featured">
+              <div class="service-plan-card__top">
+                <div class="service-plan-card__header-row">
+                  <div class="service-plan-card__icon">
+                    <i data-lucide="globe" width="20" height="20"></i>
+                  </div>
+                  <span class="badge-pill">MÁS ELEGIDO</span>
+                </div>
+                <h3 class="service-plan-card__title">Landing Pages &amp; Webs</h3>
+                <p class="service-plan-card__subtitle">Para negocios que quieren que sus clientes los contacten y contraten.</p>
+                <a class="btn btn--primary service-plan-card__cta"
+                   href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20consultar%20por%20Landing%20Pages%20y%20Webs"
+                   target="_blank" rel="noopener noreferrer">
+                  Contactar <i data-lucide="arrow-right" width="15" height="15"></i>
+                </a>
               </div>
-              <button class="btn btn--outline" data-open-quote="Sistema de Turnos Online">Consultar</button>
-            </div>
-            -->
+              <ul class="service-plan-card__list">
+                <li><i data-lucide="check" width="16" height="16"></i> Landing pages para campañas</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Enfoque en conversión directa</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Botón directo a WhatsApp</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Diseño responsive</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Hosting y dominio por 1 año</li>
+              </ul>
+            </article>
 
-            <div class="detail-card">
-              <div>
-                <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;">Sistemas a Medida y Apps</h3>
-                <p style="color: var(--text-secondary); font-size: 0.92rem;">Software pensado para tu negocio: gestión interna, integraciones y apps web o móviles.</p>
-                <ul class="detail-card__list">
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Sistemas de gestión a medida</li>
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Aplicaciones web y móviles</li>
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Integración con APIs y WhatsApp</li>
-                  <li><i data-lucide="check" width="16" height="16" style="color: var(--accent-blue)"></i> Soporte y evolución continua</li>
-                </ul>
+            <article class="service-plan-card">
+              <div class="service-plan-card__top">
+                <div class="service-plan-card__header-row">
+                  <div class="service-plan-card__icon">
+                    <i data-lucide="layout" width="20" height="20"></i>
+                  </div>
+                </div>
+                <h3 class="service-plan-card__title">Sitios Institucionales</h3>
+                <p class="service-plan-card__subtitle">Presencia sólida con secciones claras de servicios y confianza.</p>
+                <a class="btn btn--outline service-plan-card__cta"
+                   href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20consultar%20por%20Sitios%20Institucionales"
+                   target="_blank" rel="noopener noreferrer">
+                  Contactar <i data-lucide="arrow-right" width="15" height="15"></i>
+                </a>
               </div>
-              <button class="btn btn--outline" data-open-quote="Sistemas a Medida y Apps">Consultar</button>
-            </div>
+              <ul class="service-plan-card__list">
+                <li><i data-lucide="check" width="16" height="16"></i> Arquitectura multipágina</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Portafolio de proyectos</li>
+                <li><i data-lucide="check" width="16" height="16"></i> SEO base técnico</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Carga rápida</li>
+              </ul>
+            </article>
+
+            <article class="service-plan-card">
+              <div class="service-plan-card__top">
+                <div class="service-plan-card__header-row">
+                  <div class="service-plan-card__icon">
+                    <i data-lucide="shopping-bag" width="20" height="20"></i>
+                  </div>
+                </div>
+                <h3 class="service-plan-card__title">Tiendas &amp; Catálogos</h3>
+                <p class="service-plan-card__subtitle">Muestra tus productos y facilita pedidos por WhatsApp.</p>
+                <a class="btn btn--outline service-plan-card__cta"
+                   href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20consultar%20por%20Tiendas%20y%20Catalogos"
+                   target="_blank" rel="noopener noreferrer">
+                  Contactar <i data-lucide="arrow-right" width="15" height="15"></i>
+                </a>
+              </div>
+              <ul class="service-plan-card__list">
+                <li><i data-lucide="check" width="16" height="16"></i> Catálogo organizado</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Flujo de pedido directo</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Filtros por categoría</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Estructura escalable</li>
+              </ul>
+            </article>
+
+            <article class="service-plan-card">
+              <div class="service-plan-card__top">
+                <div class="service-plan-card__header-row">
+                  <div class="service-plan-card__icon">
+                    <i data-lucide="code-2" width="20" height="20"></i>
+                  </div>
+                </div>
+                <h3 class="service-plan-card__title">Sistemas a Medida y Apps</h3>
+                <p class="service-plan-card__subtitle">Software pensado para tu negocio: gestión interna e integraciones.</p>
+                <a class="btn btn--outline service-plan-card__cta"
+                   href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20consultar%20por%20Sistemas%20a%20Medida%20y%20Apps"
+                   target="_blank" rel="noopener noreferrer">
+                  Contactar <i data-lucide="arrow-right" width="15" height="15"></i>
+                </a>
+              </div>
+              <ul class="service-plan-card__list">
+                <li><i data-lucide="check" width="16" height="16"></i> Sistemas de gestión a medida</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Aplicaciones web y móviles</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Integración con APIs y WhatsApp</li>
+                <li><i data-lucide="check" width="16" height="16"></i> Soporte y evolución continua</li>
+              </ul>
+            </article>
           </div>
         </div>
 
@@ -316,7 +367,7 @@ export class PageViews {
         <div class="container hero__content">
           <span class="eyebrow">CONTACTO</span>
           <h1 class="hero__title">Hablemos de tu próximo proyecto</h1>
-          <p class="hero__subtitle">Completá el formulario y te respondemos a la brevedad con una propuesta a medida para tu marca o negocio.</p>
+          <p class="hero__subtitle">Escribinos directo por WhatsApp o correo para coordinar tu página web.</p>
         </div>
       </section>
 
@@ -324,7 +375,7 @@ export class PageViews {
         <div class="contact-grid">
           <div class="reveal">
             <h2 style="font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;">Nuestros datos de contacto</h2>
-            <p style="color: var(--text-secondary); margin-top: 8px;">También podés escribirnos directamente por email o WhatsApp si preferís una conversación más ágil.</p>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Te respondemos directo por WhatsApp para avanzar con tu propuesta.</p>
 
             <div class="contact-info-list">
               <div class="contact-info-item">
@@ -345,13 +396,18 @@ export class PageViews {
                 <div class="feature-card__icon" style="margin-bottom:0;"><i data-lucide="map-pin" width="18" height="18"></i></div>
                 <div>
                   <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Ubicación</div>
-                  <div style="font-weight: 700;">Venezuela · Proyectos remotos en LATAM y el mundo</div>
+                  <div style="font-weight: 700;">Maracaibo, Venezuela · Proyectos remotos en LATAM y el mundo</div>
                 </div>
               </div>
             </div>
-          </div>
 
-         
+            <div style="margin-top: 24px;">
+              <a class="btn btn--primary"
+                 href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20iniciar%20un%20proyecto"
+                 target="_blank" rel="noopener noreferrer">
+                Escribir por WhatsApp <i data-lucide="message-circle" width="16" height="16"></i>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -410,9 +466,11 @@ export class PageViews {
           <div class="cta-card reveal">
             <h2 class="cta-card__title">${t.ctaBanner.title}</h2>
             <p class="cta-card__desc">${t.ctaBanner.desc}</p>
-            <button class="btn btn--accent" data-open-quote>
+            <a class="btn btn--accent"
+               href="https://api.whatsapp.com/send/?phone=584246370388&text=Hola%20Web%20Craft%20Studio!%20quiero%20iniciar%20un%20proyecto"
+               target="_blank" rel="noopener noreferrer">
               ${t.ctaBanner.btn} <i data-lucide="arrow-right" width="16" height="16"></i>
-            </button>
+            </a>
           </div>
         </div>
       </section>
