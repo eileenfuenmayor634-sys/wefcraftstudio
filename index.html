@@ -28,11 +28,6 @@
           <span>+58 4246370388</span>
         </a>
       </div>
-      <div class="topbar__group">
-        <span class="topbar__item">
-          <span></span>
-        </span>
-      </div>
     </div>
   </div>
 
@@ -182,7 +177,7 @@
       <form id="quoteModalForm">
         <div class="form-group">
           <label class="form-label" data-i18n="modal.nameLabel">Tu nombre *</label>
-          <input type="text" class="form-control" name="name" placeholder="Ej: Martín Gómez" required />
+          <input type="text" class="form-control" name="name" placeholder="Ej: Martín Gómez" data-i18n-placeholder="modal.namePlaceholder" required />
         </div>
         <div class="form-group">
           <label class="form-label" data-i18n="modal.serviceLabel">Servicio *</label>
@@ -194,13 +189,24 @@
         </div>
         <div class="form-group">
           <label class="form-label" data-i18n="modal.detailsLabel">Detalles del proyecto</label>
-          <textarea class="form-control" name="details" rows="2" placeholder="Contanos más sobre tu proyecto..."></textarea>
+          <textarea class="form-control" name="details" rows="2" placeholder="Contanos más sobre tu proyecto..." data-i18n-placeholder="modal.detailsPlaceholder"></textarea>
         </div>
         <button type="submit" class="btn btn--primary" style="width: 100%;">
           <span data-i18n="modal.submit">Continuar a WhatsApp</span>
           <i data-lucide="arrow-right" width="16" height="16"></i>
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookieBanner" class="cookie-banner" hidden>
+    <p class="cookie-banner__text" data-i18n="cookies.text">
+      Usamos cookies técnicas y, si lo aceptas, de medición para mejorar tu experiencia en Web Craft Studio.
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--outline btn--sm" id="rejectCookiesBtn" data-i18n="cookies.reject">Rechazar</button>
+      <button type="button" class="btn btn--primary btn--sm" id="acceptCookiesBtn" data-i18n="cookies.accept">Aceptar</button>
     </div>
   </div>
 

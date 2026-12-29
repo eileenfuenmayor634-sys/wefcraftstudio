@@ -4,10 +4,12 @@
 import { SiteData } from './data.js';
 import { ParticleSphereEngine, ShowcaseSceneEngine } from './visuals.js';
 import { PageViews } from './views.js';
+import { CookieManager } from './cookies.js';
 
 class WebCraftApp {
   constructor() {
-    const savedLang = localStorage.getItem('wcs_lang');
+    const savedLang = CookieManager.get('wcs_lang') || localStorage.getItem('wcs_lang');
+
     this.state = {
       lang: savedLang === 'en' || savedLang === 'es' ? savedLang : 'es',
       route: this.parseRoute(),
@@ -16,16 +18,15 @@ class WebCraftApp {
 
     this.sphereEngine = null;
     this.showcaseEngine = null;
+    this._deckScrollHandler = null;
 
     this.init();
   }
 
   init() {
-    const label = document.getElementById('currentLangLabel');
-    if (label) label.textContent = this.state.lang.toUpperCase();
-    document.documentElement.lang = this.state.lang;
-
+    this.syncLanguageUI(this.state.lang);
     this.bindGlobalEvents();
+    this.bindCookieBanner();
     this.render();
   }
 
@@ -35,6 +36,49 @@ class WebCraftApp {
 
   navigate(route) {
     window.location.hash = route;
+  }
+
+  setLanguage(nextLang) {
+    if (nextLang !== 'es' && nextLang !== 'en') return;
+
+    this.state.lang = nextLang;
+    this.state.portfolioFilter = 'Todos';
+
+    CookieManager.set('wcs_lang', nextLang, 180);
+    localStorage.setItem('wcs_lang', nextLang);
+
+    this.syncLanguageUI(nextLang);
+    this.updateChromeTranslations();
+    this.render();
+  }
+
+  syncLanguageUI(lang) {
+    document.documentElement.lang = lang;
+    const label = document.getElementById('currentLangLabel');
+    if (label) label.textContent = lang.toUpperCase();
+  }
+
+  bindCookieBanner() {
+    const banner = document.getElementById('cookieBanner');
+    if (!banner) return;
+
+    const existingConsent = CookieManager.getConsent();
+    if (existingConsent) {
+      CookieManager.applyConsent(existingConsent);
+      banner.hidden = true;
+    } else {
+      banner.hidden = false;
+    }
+
+    document.getElementById('acceptCookiesBtn')?.addEventListener('click', () => {
+      CookieManager.saveConsent({ analytics: true, marketing: true });
+      banner.hidden = true;
+    });
+
+    document.getElementById('rejectCookiesBtn')?.addEventListener('click', () => {
+      CookieManager.saveConsent({ analytics: false, marketing: false });
+      banner.hidden = true;
+    });
   }
 
   bindGlobalEvents() {
@@ -50,31 +94,20 @@ class WebCraftApp {
       document.getElementById('mainNavLinks')?.classList.toggle('mobile-open');
     });
 
-    // Language Dropdown Toggle
+    // Language Dropdown Toggle & Delegation
     const langBtn = document.getElementById('langBtn');
     const langMenu = document.getElementById('langMenu');
+
     langBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       langMenu?.classList.toggle('open');
     });
 
-    // Delegación para cambiar idioma (ES / EN)
     document.addEventListener('click', (e) => {
       const langOption = e.target.closest('[data-set-lang]');
       if (langOption) {
-        const nextLang = langOption.dataset.setLang;
-        if (nextLang === 'es' || nextLang === 'en') {
-          this.state.lang = nextLang;
-          localStorage.setItem('wcs_lang', nextLang);
-          document.documentElement.lang = nextLang;
-
-          const label = document.getElementById('currentLangLabel');
-          if (label) label.textContent = nextLang.toUpperCase();
-
-          langMenu?.classList.remove('open');
-          this.updateChromeTranslations();
-          this.render();
-        }
+        this.setLanguage(langOption.dataset.setLang);
+        langMenu?.classList.remove('open');
         return;
       }
 
@@ -83,7 +116,7 @@ class WebCraftApp {
       }
     });
 
-    // Quote Modal Controls (seguros si el modal está comentado en index.html)
+    // Quote Modal Controls
     document.getElementById('closeQuoteModal')?.addEventListener('click', () => this.closeQuoteModal());
     document.getElementById('quoteModalBackdrop')?.addEventListener('click', (e) => {
       if (e.target.id === 'quoteModalBackdrop') this.closeQuoteModal();
@@ -95,8 +128,14 @@ class WebCraftApp {
       const name = formData.get('name');
       const service = formData.get('service');
       const details = formData.get('details');
-      const text = encodeURIComponent(`Hola Web Craft Studio! Soy ${name}, quiero cotizar un proyecto de: ${service}. ${details}`);
-      window.open(`https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${text}`, '_blank', 'noopener,noreferrer');
+      const text = encodeURIComponent(
+        `Hola Web Craft Studio! Soy ${name}, quiero cotizar un proyecto de: ${service}. ${details}`
+      );
+      window.open(
+        `https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${text}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
       this.closeQuoteModal();
     });
   }
@@ -129,15 +168,14 @@ class WebCraftApp {
     if (!t) return;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const keys = el.dataset.i18n.split('.');
-      let val = t;
-      keys.forEach(k => { val = val?.[k]; });
+      const val = el.dataset.i18n.split('.').reduce((acc, k) => acc?.[k], t);
       if (typeof val !== 'string') return;
 
-      // Si el elemento tiene un <i data-lucide="..."> adentro, actualiza solo el nodo de texto
       const icon = el.querySelector('[data-lucide], svg');
       if (icon) {
-        const textNode = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== '');
+        const textNode = Array.from(el.childNodes).find(
+          n => n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== ''
+        );
         if (textNode) {
           textNode.textContent = ` ${val} `;
         } else {
@@ -146,6 +184,11 @@ class WebCraftApp {
       } else {
         el.textContent = val;
       }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const val = el.dataset.i18nPlaceholder.split('.').reduce((acc, k) => acc?.[k], t);
+      if (typeof val === 'string') el.placeholder = val;
     });
 
     document.querySelectorAll('[data-set-lang]').forEach(opt => {
@@ -210,81 +253,86 @@ class WebCraftApp {
       });
     }
 
-    // Playing Cards Deck Sequential Bidirectional Scroll Flip
+    this.mountPlayingCardsDeck();
+    this.mountScrollReveal();
+  }
+
+  mountPlayingCardsDeck() {
     const deck = document.getElementById('playingCardsDeck');
-    if (deck) {
-      const cards = Array.from(deck.querySelectorAll('.playing-card'));
-      cards.forEach(card => {
-        card.addEventListener('click', () => card.classList.toggle('is-flipped'));
-      });
+    if (!deck) return;
 
-      let lastScrollY = window.scrollY;
-      let scrollDirection = 'down';
-      let downQueue = [];
-      let upQueue = [];
-      let downTimer = null;
-      let upTimer = null;
-      const stepDelay = 140;
+    const cards = Array.from(deck.querySelectorAll('.playing-card'));
+    cards.forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+    });
 
-      const processDownQueue = () => {
-        if (downTimer || !downQueue.length) return;
-        const card = downQueue.shift();
-        card.classList.add('is-flipped');
-        downTimer = setTimeout(() => {
-          downTimer = null;
-          processDownQueue();
-        }, stepDelay);
-      };
+    let lastScrollY = window.scrollY;
+    let scrollDirection = 'down';
+    let downQueue = [];
+    let upQueue = [];
+    let downTimer = null;
+    let upTimer = null;
+    const stepDelay = 140;
 
-      const processUpQueue = () => {
-        if (upTimer || !upQueue.length) return;
-        const card = upQueue.shift();
-        card.classList.remove('is-flipped');
-        upTimer = setTimeout(() => {
-          upTimer = null;
-          processUpQueue();
-        }, stepDelay);
-      };
+    const processDownQueue = () => {
+      if (downTimer || !downQueue.length) return;
+      const card = downQueue.shift();
+      card.classList.add('is-flipped');
+      downTimer = setTimeout(() => {
+        downTimer = null;
+        processDownQueue();
+      }, stepDelay);
+    };
 
-      if (this._deckScrollHandler) {
-        window.removeEventListener('scroll', this._deckScrollHandler);
-      }
-      this._deckScrollHandler = () => {
-        const currentY = window.scrollY;
-        scrollDirection = currentY >= lastScrollY ? 'down' : 'up';
-        lastScrollY = currentY;
-      };
-      window.addEventListener('scroll', this._deckScrollHandler, { passive: true });
+    const processUpQueue = () => {
+      if (upTimer || !upQueue.length) return;
+      const card = upQueue.shift();
+      card.classList.remove('is-flipped');
+      upTimer = setTimeout(() => {
+        upTimer = null;
+        processUpQueue();
+      }, stepDelay);
+    };
 
-      const cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const card = entry.target;
+    if (this._deckScrollHandler) {
+      window.removeEventListener('scroll', this._deckScrollHandler);
+    }
+    this._deckScrollHandler = () => {
+      const currentY = window.scrollY;
+      scrollDirection = currentY >= lastScrollY ? 'down' : 'up';
+      lastScrollY = currentY;
+    };
+    window.addEventListener('scroll', this._deckScrollHandler, { passive: true });
 
-          if (entry.isIntersecting && scrollDirection === 'down') {
-            upQueue = upQueue.filter(item => item !== card);
-            if (!downQueue.includes(card) && !card.classList.contains('is-flipped')) {
-              downQueue.push(card);
-              processDownQueue();
-            }
-          } else if (!entry.isIntersecting && scrollDirection === 'up') {
-            if (entry.boundingClientRect.top > window.innerHeight * 0.45) {
-              downQueue = downQueue.filter(item => item !== card);
-              if (!upQueue.includes(card) && card.classList.contains('is-flipped')) {
-                upQueue.push(card);
-                processUpQueue();
-              }
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const card = entry.target;
+
+        if (entry.isIntersecting && scrollDirection === 'down') {
+          upQueue = upQueue.filter(item => item !== card);
+          if (!downQueue.includes(card) && !card.classList.contains('is-flipped')) {
+            downQueue.push(card);
+            processDownQueue();
+          }
+        } else if (!entry.isIntersecting && scrollDirection === 'up') {
+          if (entry.boundingClientRect.top > window.innerHeight * 0.45) {
+            downQueue = downQueue.filter(item => item !== card);
+            if (!upQueue.includes(card) && card.classList.contains('is-flipped')) {
+              upQueue.push(card);
+              processUpQueue();
             }
           }
-        });
-      }, {
-        threshold: 0.32,
-        rootMargin: '0px 0px -30px 0px'
+        }
       });
+    }, {
+      threshold: 0.32,
+      rootMargin: '0px 0px -30px 0px'
+    });
 
-      cards.forEach(card => cardObserver.observe(card));
-    }
+    cards.forEach(card => cardObserver.observe(card));
+  }
 
-    // Scroll Reveal for sections
+  mountScrollReveal() {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -324,7 +372,11 @@ class WebCraftApp {
         `Hola Web Craft Studio! Soy ${fd.get('name')} (${fd.get('email')}). ` +
         `Servicio: ${fd.get('service')}. Consulta: ${fd.get('message')}`
       );
-      window.open(`https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${msg}`, '_blank', 'noopener,noreferrer');
+      window.open(
+        `https://api.whatsapp.com/send/?phone=${SiteData.whatsappNumber}&text=${msg}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
     });
   }
 }
